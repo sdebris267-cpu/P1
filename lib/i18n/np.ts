@@ -41,6 +41,14 @@ export const t = {
   photo_added: 'को फोटो थपियो',
   no_school:
     'तपाईंको खाता कुनै विद्यालयमा जोडिएको छैन। कृपया प्रशासकलाई सम्पर्क गर्नुहोस्।',
+
+  present: 'उपस्थित',
+  absent: 'अनुपस्थित',
+  late: 'ढिलो',
+  save: 'सुरक्षित गर्नुहोस्',
+  mark_all: 'सबै उपस्थित',
+  attendance_saved: 'हाजिरी सुरक्षित भयो',
+  no_children: 'कुनै बालबालिका छैन',
 } as const
 
 export type TranslationKey = keyof typeof t

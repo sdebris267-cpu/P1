@@ -19,3 +19,14 @@ export function formatBSToday(): string {
   const nd = new NepaliDate(new Date())
   return nd.format('ddd, DD MMMM YYYY', 'np')
 }
+
+// HH:MM:SS in Nepal Standard Time — the shape Postgres `time` accepts.
+export function nepalTimeString(): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kathmandu',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(new Date())
+}
