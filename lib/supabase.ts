@@ -1,23 +1,8 @@
-import {
-  createClientComponentClient,
-  createServerComponentClient,
-  createRouteHandlerClient,
-  createMiddlewareClient,
-} from '@supabase/auth-helpers-nextjs'
-import { cookies } from 'next/headers'
-import type { NextRequest, NextResponse } from 'next/server'
+import { createBrowserClient } from '@supabase/ssr'
 import type { Database } from '@/types/database'
 
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? ''
+
 export const createBrowserSupabase = () =>
-  createClientComponentClient<Database>()
-
-export const createServerSupabase = () =>
-  createServerComponentClient<Database>({ cookies })
-
-export const createRouteSupabase = () =>
-  createRouteHandlerClient<Database>({ cookies })
-
-export const createMiddlewareSupabase = (
-  req: NextRequest,
-  res: NextResponse,
-) => createMiddlewareClient<Database>({ req, res })
+  createBrowserClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY)
